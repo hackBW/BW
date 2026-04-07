@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>⚡️ BETWINNER ⚡️ | SAVAS HACK — Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: radial-gradient(circle at 30% 20%, #2a1a20, #0d1810, #130a0f);
+            font-family: 'Poppins', 'Segoe UI', 'Orbitron', 'Montserrat', system-ui, sans-serif;
+            touch-action: pan-y pinch-zoom;
+        }
+
+        /* ========= FULLSCREEN MATRIX BACKGROUND ========= */
+        .fullscreen-matrix {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .matrix-rain-full {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            overflow: hidden;
+        }
+        .rain-column-full {
+            position: absolute;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: matrixFallFull linear infinite;
+            font-family: monospace;
+            font-weight: 900;
+            text-shadow: 0 0 6px #0f0;
+            will-change: transform;
+            pointer-events: none;
+        }
+        @keyframes matrixFallFull {
+            0% { transform: translateY(-100%); opacity: 0.1; }
+            10% { opacity: 0.85; }
+            80% { opacity: 0.7; }
+            100% { transform: translateY(100%); opacity: 0; }
+        }
+        .matrix-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.5), rgba(10, 20, 8, 0.7));
+            pointer-events: none;
+            z-index: 1;
+        }
+        .matrix-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 40%, rgba(40, 180, 40, 0.12), transparent 70%);
+            pointer-events: none;
+            z-index: 2;
+            animation: bgPulseFull 5s infinite alternate;
+        }
+        @keyframes bgPulseFull {
+            0% { opacity: 0.2; background: radial-gradient(circle at 50% 40%, rgba(50, 200, 50, 0.08), transparent); }
+            100% { opacity: 0.6; background: radial-gradient(circle at 50% 40%, rgba(100, 255, 100, 0.2), transparent 80%); }
+        }
+
+        /* ========= DRAWER (SHTO RKA) UZBEK STYLE ========= */
+        .drawer-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s;
+        }
+        .drawer-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .drawer {
+            position: fixed;
+            top: 0;
+            left: -340px;
+            width: 300px;
+            height: 100%;
+            background: linear-gradient(145deg, #1e1a12, #0f0c06);
+            border-right: 2px solid #f5bc70;
+            box-shadow: 8px 0 30px rgba(245, 188, 112, 0.3);
+            padding: 1.8rem 1.2rem;
+            transition: left 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            z-index: 101;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            gap: 1.5rem;
+        }
+        .drawer.open {
+            left: 0;
+        }
+        .drawer::-webkit-scrollbar { width: 4px; }
+        .drawer::-webkit-scrollbar-track { background: #2a2418; border-radius: 8px; }
+        .drawer::-webkit-scrollbar-thumb { background: #f5bc70; border-radius: 8px; }
+
+        .drawer-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 1.8rem;
+        }
+        .promo-section {
+            background: rgba(42, 36, 24, 0.7);
+            border-radius: 32px;
+            padding: 1.4rem 1rem;
+            border: 1px solid #f5bc70aa;
+            text-align: center;
+        }
+        .promo-label {
+            color: #ffefbc;
+            font-weight: bold;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            text-shadow: 0 0 4px #f5bc70;
+        }
+        .promo-input {
+            width: 100%;
+            background: #1c1812;
+            border: 1px solid #f5bc70;
+            border-radius: 50px;
+            padding: 14px 16px;
+            color: #ffefbc;
+            font-size: 1rem;
+            text-align: center;
+            font-weight: 500;
+            outline: none;
+            transition: 0.2s;
+        }
+        .promo-input:focus {
+            border-color: #ffd966;
+            box-shadow: 0 0 10px #f5bc70;
+        }
+        .save-btn {
+            background: linear-gradient(95deg, #b8860b, #f5bc70);
+            border: none;
+            width: 100%;
+            padding: 12px 0;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #1c1812;
+            margin-top: 14px;
+            cursor: pointer;
+            transition: 0.15s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+        }
+        .save-btn:active { transform: scale(0.96); }
+        .history-box {
+            background: rgba(42, 36, 24, 0.7);
+            border-radius: 32px;
+            padding: 1rem;
+            text-align: center;
+        }
+        .history-title {
+            font-size: 1rem;
+            font-weight: bold;
+            color: #ffefbc;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+        .last-promo {
+            background: #1c1812;
+            border-radius: 28px;
+            padding: 16px 10px;
+            font-family: 'Courier New', monospace;
+            font-weight: 800;
+            font-size: 1.35rem;
+            color: #ffefbc;
+            word-break: break-word;
+            border-left: 4px solid #f5bc70;
+            letter-spacing: 1px;
+            text-shadow: 0 0 3px #f5bc70;
+        }
+
+        .burger-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 48px;
+            height: 48px;
+            background: #1a0b22cc;
+            backdrop-filter: blur(8px);
+            border-radius: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            z-index: 90;
+            cursor: pointer;
+            border: 1px solid #f5bc70;
+            transition: 0.2s;
+            touch-action: manipulation;
+        }
+        .burger-btn span {
+            width: 26px;
+            height: 3px;
+            background: #ffefbc;
+            border-radius: 4px;
+        }
+        .burger-btn:active { transform: scale(0.92); }
+
+        /* ========= MAIN UI ========= */
+        .main-app {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .title-block {
+            text-align: center;
+            margin-bottom: 2rem;
+            background: rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(4px);
+            padding: 0.6rem 1.5rem;
+            border-radius: 60px;
+            border: 1px solid rgba(210, 180, 70, 0.4);
+        }
+        .main-title {
+            font-size: clamp(1.8rem, 7vw, 3.2rem);
+            font-weight: 900;
+            letter-spacing: 1.5px;
+        }
+        .bet { color: #FFD966; text-shadow: 0 0 6px #ffaa33; }
+        .winner { color: #FFFFFF; text-shadow: 0 0 6px #00e0ff; }
+        .sub-title {
+            font-size: clamp(1.4rem, 5.5vw, 2.4rem);
+            font-weight: 900;
+            background: linear-gradient(125deg, #ff3a3a, #ff7a4a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 12px rgba(220, 40, 40, 0.7);
+            margin-top: 6px;
+        }
+
+        .buttons-panel {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.2rem;
+            width: 100%;
+            max-width: 320px;
+            margin-top: 1rem;
+        }
+        .game-link {
+            background: linear-gradient(105deg, #2a2418, #1c1812);
+            border: 2px solid #f5bc70;
+            color: #ffefbc;
+            font-size: 1.2rem;
+            font-weight: 900;
+            padding: 0.9rem 1.2rem;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.1s linear;
+            box-shadow: 0 5px 0 #7a5200;
+            text-align: center;
+            width: 100%;
+            backdrop-filter: blur(4px);
+            letter-spacing: 1px;
+            text-decoration: none;
+            display: inline-block;
+            touch-action: manipulation;
+        }
+        .game-link:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #7a5200;
+        }
+
+        @media (max-width: 550px) {
+            .buttons-panel { max-width: 260px; }
+            .game-link { font-size: 1rem; padding: 0.7rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- MATRIX BACKGROUND -->
+<div class="fullscreen-matrix">
+    <div class="matrix-rain-full" id="fullscreenMatrixRain"></div>
+</div>
+<div class="matrix-overlay"></div>
+<div class="matrix-glow"></div>
+
+<!-- BURGER BUTTON -->
+<div class="burger-btn" id="burgerBtn">
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<!-- DRAWER (SHTO RKA) - UZBEK VERSION -->
+<div class="drawer-overlay" id="drawerOverlay">
+    <div class="drawer" id="drawer">
+        <div class="drawer-content">
+            <div class="promo-section">
+                <div class="promo-label">
+                    🔥 SAVAS 🔥
+                </div>
+                <input type="text" id="globalPromoInput" class="promo-input" placeholder="PROMOKOD:" autocomplete="off">
+                <button id="globalSavePromoBtn" class="save-btn">SAQLASH 🔥</button>
+            </div>
+            <div class="history-box">
+                <div class="history-title">📦 AKTIV PROMOKOD</div>
+                <div class="last-promo" id="globalLastPromo">—</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN UI -->
+<div class="main-app">
+    <div class="title-block">
+        <div class="main-title">
+            <span class="bet">⚡️ BET</span><span class="winner">WINNER ⚡️</span>
+        </div>
+        <div class="sub-title">💥 SAVAS HACK 💥</div>
+    </div>
+
+    <div class="buttons-panel">
+        <a class="game-link" href="https://hackbw.github.io/SA/" target="_blank" rel="noopener noreferrer">🍎 Apple of Fortune 🍎</a>
+        <a class="game-link" href="https://hackbw.github.io/TH/" target="_blank" rel="noopener noreferrer">⚡️ Thimbles ⚡️</a>
+        <a class="game-link" href="https://hackbw.github.io/UZ/" target="_blank" rel="noopener noreferrer">🚀 Aviator 🚀</a>
+        <a class="game-link" href="https://hackbw.github.io/RL/" target="_blank" rel="noopener noreferrer">🐸 Swamp Land 🐸</a>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // BLOCK DOUBLE TAP ZOOM
+        document.addEventListener('touchstart', (event) => {
+            if (event.touches.length > 1) {
+                event.preventDefault();
+            }
+        }, { passive: false });
+        
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', (event) => {
+            const now = Date.now();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+        
+        // ========= 1. FULLSCREEN MATRIX =========
+        let fullscreenRainInterval = null;
+        function initFullscreenMatrix() {
+            const rainContainer = document.getElementById('fullscreenMatrixRain');
+            if (!rainContainer) return;
+            rainContainer.innerHTML = '';
+            if (fullscreenRainInterval) clearInterval(fullscreenRainInterval);
+            
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            const charWidth = 22;
+            let columnsCount = Math.floor(width / charWidth);
+            if (columnsCount < 12) columnsCount = 12;
+            if (columnsCount > 45) columnsCount = 45;
+            
+            const symbols = '01#%$&!?@*+-=~[]{}();:0123456789ABCDEFGHJKLMNPQRSTUVWXYZ$#&';
+            for (let i = 0; i < columnsCount; i++) {
+                const col = document.createElement('div');
+                col.className = 'rain-column-full';
+                const duration = 1.0 + Math.random() * 2.5;
+                const delay = Math.random() * 3;
+                col.style.animationDuration = `${duration}s`;
+                col.style.animationDelay = `${delay}s`;
+                const colWidth = width / columnsCount;
+                col.style.left = `${i * colWidth}px`;
+                col.style.width = `${colWidth}px`;
+                col.style.textAlign = 'center';
+                col.style.fontSize = `clamp(14px, ${Math.floor(colWidth * 0.7)}px, 28px)`;
+                col.style.fontWeight = '900';
+                col.style.fontFamily = "'Courier New', monospace";
+                
+                const chainLength = 12 + Math.floor(Math.random() * 16);
+                let columnHtml = '';
+                for (let j = 0; j < chainLength; j++) {
+                    const randChar = symbols[Math.floor(Math.random() * symbols.length)];
+                    const hue = 90 + Math.random() * 40;
+                    const brightness = 0.5 + Math.random() * 0.5;
+                    const colorVal = `hsla(${hue}, 85%, 55%, ${brightness})`;
+                    columnHtml += `<div style="color:${colorVal}; text-shadow:0 0 6px #2eff5e; margin-bottom: 6px; font-weight:900;">${randChar}</div>`;
+                }
+                col.innerHTML = columnHtml;
+                rainContainer.appendChild(col);
+            }
+            
+            if (window.fullscreenRefresh) clearInterval(window.fullscreenRefresh);
+            window.fullscreenRefresh = setInterval(() => {
+                if (!rainContainer || !document.body.contains(rainContainer)) {
+                    clearInterval(window.fullscreenRefresh);
+                    return;
+                }
+                const allCols = document.querySelectorAll('.rain-column-full');
+                const symSet = '01#%$&!?@*+-=~[]{}();:0123456789ABCDEFGHJKLMNPQRSTUVWXYZ$#&';
+                allCols.forEach(col => {
+                    const items = col.children;
+                    if (items.length) {
+                        for (let k = 0; k < Math.min(3, items.length); k++) {
+                            const idx = Math.floor(Math.random() * items.length);
+                            if (items[idx]) {
+                                const newChar = symSet[Math.floor(Math.random() * symSet.length)];
+                                items[idx].textContent = newChar;
+                                const newHue = 90 + Math.random() * 40;
+                                items[idx].style.color = `hsla(${newHue}, 85%, 60%, 0.9)`;
+                            }
+                        }
+                    }
+                });
+            }, 400);
+        }
+        initFullscreenMatrix();
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            if (resizeTimer) clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                if (window.fullscreenRefresh) clearInterval(window.fullscreenRefresh);
+                initFullscreenMatrix();
+            }, 180);
+        });
+
+        // ========= 2. DRAWER LOGIC (PROMOCODE UZBEK) =========
+        const burger = document.getElementById('burgerBtn');
+        const drawer = document.getElementById('drawer');
+        const overlay = document.getElementById('drawerOverlay');
+        
+        function openDrawer() {
+            drawer.classList.add('open');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeDrawer() {
+            drawer.classList.remove('open');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        
+        burger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openDrawer();
+        });
+        
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) closeDrawer();
+        });
+        
+        const promoInput = document.getElementById('globalPromoInput');
+        const savePromoBtn = document.getElementById('globalSavePromoBtn');
+        const lastPromoDiv = document.getElementById('globalLastPromo');
+        
+        function loadGlobalPromo() {
+            const saved = localStorage.getItem('savas_hack_promo_code');
+            if (saved && saved.trim() !== '') {
+                lastPromoDiv.innerText = saved;
+                promoInput.value = saved;
+            } else {
+                lastPromoDiv.innerText = '—';
+                promoInput.value = '';
+            }
+        }
+        
+        function saveGlobalPromo() {
+            let code = promoInput.value.trim();
+            if (code === '') {
+                localStorage.removeItem('savas_hack_promo_code');
+                lastPromoDiv.innerText = '—';
+                if(navigator.vibrate) navigator.vibrate(30);
+            } else {
+                localStorage.setItem('savas_hack_promo_code', code);
+                lastPromoDiv.innerText = code;
+                if(navigator.vibrate) navigator.vibrate(30);
+            }
+            savePromoBtn.style.transform = 'scale(0.96)';
+            setTimeout(() => { if(savePromoBtn) savePromoBtn.style.transform = ''; }, 120);
+        }
+        
+        savePromoBtn.addEventListener('click', saveGlobalPromo);
+        promoInput.addEventListener('keypress', (e) => {
+            if(e.key === 'Enter') {
+                e.preventDefault();
+                saveGlobalPromo();
+            }
+        });
+        
+        loadGlobalPromo();
+        
+        // ========= 3. GAME LINKS with vibration =========
+        const gameLinks = document.querySelectorAll('.game-link');
+        gameLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                if(navigator.vibrate) navigator.vibrate(20);
+                link.style.transform = 'translateY(3px)';
+                setTimeout(() => { link.style.transform = ''; }, 100);
+            });
+            link.addEventListener('contextmenu', (e) => {
+                e.preventDefault();
+                return false;
+            });
+        });
+        
+        // Close drawer on ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && drawer.classList.contains('open')) {
+                closeDrawer();
+            }
+        });
+        
+        // Prevent pinch zoom
+        document.addEventListener('gesturestart', function (e) {
+            e.preventDefault();
+        });
+        
+        // Remove any leftover game area
+        const possibleGameArea = document.getElementById('gameArea');
+        if(possibleGameArea) possibleGameArea.remove();
+        
+        console.log("%c⚡ BETWINNER | SAVAS HACK PORTAL (UZ) ⚡", "color: #ffcc44; font-size: 16px; font-weight: bold;");
+    })();
+</script>
+</body>
+</html>
